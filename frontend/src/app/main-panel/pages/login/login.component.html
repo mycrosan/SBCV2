@@ -1,0 +1,31 @@
+<div class="login-wrapper">
+  <div class="login-left-panel">
+    <div class="brand-showcase">
+      <img src="/paca.jpg" alt="Capivara Bank Logo" class="login-logo-img" />
+      <h1>Capivara Bank</h1>
+      <p>{{ 'AUTH.BRAND_SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+  <div class="login-right-panel">
+    <div class="login-card">
+      <div class="login-header">
+        <h2>{{ 'AUTH.LOGIN_TITLE' | translate }}</h2>
+        <p class="soft">{{ 'AUTH.LOGIN_SUBTITLE' | translate }}</p>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" class="login-form">
+        <div class="form-group">
+            <label for="email">{{ 'AUTH.EMAIL' | translate }}</label>
+            <input type="email" id="email" [(ngModel)]="email" name="email" required [placeholder]="'AUTH.EMAIL_PLACEHOLDER' | translate" />
+        </div>
+        <div class="form-group">
+            <label for="password">{{ 'AUTH.PASSWORD' | translate }}</label>
+            <input type="password" id="password" [(ngModel)]="password" name="password" required [placeholder]="'AUTH.PASSWORD' | translate" />
+        </div>
+        
+        <button type="submit" class="btn-primary login-btn">{{ 'AUTH.ENTER' | translate }}</button>
+        <p *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</p>
+      </form>
+    </div>
+  </div>
+</div>

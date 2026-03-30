@@ -1,0 +1,107 @@
+.profile-root {
+  max-width: 960px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.profile-tabs {
+  display: flex;
+  gap: 12px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 8px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  animation: appleEntrance 0.6s var(--apple-ease) 0.1s backwards;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.profile-tabs::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: skewX(-25deg);
+  animation: glassSheen 8s infinite var(--apple-ease);
+}
+
+.tab-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  color: var(--text-soft);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s var(--apple-ease);
+  flex: 1;
+  justify-content: center;
+  border: 1px solid transparent;
+}
+
+.tab-link mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s var(--apple-ease);
+}
+
+.tab-link:hover {
+  color: var(--white);
+  background: var(--glass-bg-hover);
+  transform: translateY(-1px);
+}
+
+.tab-link:hover mat-icon {
+  transform: scale(1.1);
+}
+
+.tab-link.active {
+  background: var(--primary);
+  color: var(--bg);
+  box-shadow: 0 4px 15px rgba(175, 252, 65, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.tab-link.active mat-icon {
+  color: var(--bg);
+  transform: scale(1.1);
+}
+
+@media (max-width: 600px) {
+  .profile-root {
+    margin: 12px auto;
+    padding: 0 12px;
+  }
+
+  .profile-tabs {
+    gap: 8px;
+    padding: 6px;
+  }
+
+  .tab-link {
+    padding: 12px;
+    font-size: 0.85rem;
+  }
+
+  .tab-link span {
+    display: none;
+  }
+}

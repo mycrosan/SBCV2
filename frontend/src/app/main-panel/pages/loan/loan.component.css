@@ -1,0 +1,238 @@
+.loan-root {
+	max-width: 960px;
+	margin: 20px auto;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 0 20px;
+}
+
+.loan-hero {
+	background: linear-gradient(135deg, var(--loan-grad-start), var(--loan-grad-end));
+	border-radius: 24px;
+	padding: 28px 32px;
+	color: var(--white);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	border: 1px solid rgba(255,255,255,0.1);
+	box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+	animation: appleEntrance 0.6s var(--apple-ease) 0.1s backwards;
+}
+
+.balance-label {
+	font-size: 0.82rem;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: rgba(255,255,255,0.7);
+	font-weight: 500;
+}
+
+.hero-value {
+	font-size: 2.2rem;
+	font-weight: 800;
+	letter-spacing: -1px;
+}
+
+.loan-form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 28px 32px;
+	animation: appleEntrance 0.6s var(--apple-ease) 0.2s backwards;
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.form-label {
+	display: block;
+	color: var(--text);
+	font-weight: 600;
+	font-size: 0.9rem;
+}
+
+.form-error {
+	color: var(--danger);
+	font-size: 0.82rem;
+}
+
+/* Resultado da Simulação */
+.result-card {
+	background: var(--primary-22);
+	border: 1px solid var(--primary-45);
+	border-radius: 18px;
+	padding: 20px 24px;
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	animation: appleEntrance 0.4s var(--apple-ease) backwards;
+}
+
+.result-item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	flex: 1;
+}
+
+.result-label {
+	font-size: 0.78rem;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: var(--text-muted);
+	font-weight: 600;
+}
+
+.result-value {
+	font-size: 1.3rem;
+	font-weight: 700;
+	color: var(--primary);
+}
+
+.result-value.total {
+	font-size: 1.5rem;
+}
+
+.result-divider {
+	width: 1px;
+	height: 40px;
+	background: var(--primary-45);
+}
+
+/* Ações */
+.actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.btn-secondary {
+	border-radius: 14px;
+	padding: 14px 16px;
+	font-weight: 600;
+	border: 1px solid var(--glass-border);
+	background: var(--glass-bg);
+	color: var(--text);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	transition: all 0.2s var(--apple-ease);
+}
+
+.btn-secondary:hover {
+	background: var(--glass-bg-hover);
+	border-color: var(--primary);
+	color: var(--primary);
+}
+
+.btn-secondary mat-icon,
+.btn-primary-loan mat-icon {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+.btn-primary-loan {
+	border-radius: 14px;
+	padding: 14px 16px;
+	font-weight: 600;
+	border: 0;
+	background: var(--btn-primary-bg);
+	color: var(--white);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	transition: all 0.2s var(--apple-ease);
+}
+
+.btn-primary-loan:hover:not(:disabled) {
+	filter: brightness(1.15);
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.btn-primary-loan:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+/* Info Card */
+.info-card {
+	background: var(--glass-bg);
+	border: 1px solid var(--glass-border);
+	border-radius: 18px;
+	padding: 20px 24px;
+	animation: appleEntrance 0.6s var(--apple-ease) 0.3s backwards;
+}
+
+.info-card h4 {
+	margin-bottom: 12px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--text);
+}
+
+.info-card h4 mat-icon {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	color: var(--primary);
+}
+
+.info-card ul {
+	margin: 0;
+	padding-left: 18px;
+	color: var(--text-muted);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+@media (max-width: 900px) {
+	.loan-root {
+		margin: 16px auto;
+		padding: 0 16px;
+	}
+
+	.loan-form {
+		padding: 20px;
+		gap: 16px;
+	}
+
+	.loan-hero {
+		padding: 20px;
+	}
+
+	.actions {
+		grid-template-columns: 1fr;
+	}
+
+	.result-card {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.result-divider {
+		width: 100%;
+		height: 1px;
+	}
+}
+
+@media (max-width: 600px) {
+	.loan-root {
+		padding: 0 12px;
+	}
+
+	.hero-value {
+		font-size: 1.8rem;
+	}
+}

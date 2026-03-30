@@ -1,0 +1,98 @@
+<section class="loan-root">
+  <app-page-header
+    [title]="'LOAN.TITLE' | translate"
+    [subtitle]="'LOAN.SUBTITLE' | translate"
+  ></app-page-header>
+
+  <article class="loan-hero">
+    <div class="balance-label">{{ 'LOAN.LIMIT_AVAILABLE' | translate }}</div>
+    <div class="hero-value">{{ loanLimit() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</div>
+    <small class="balance-label">{{ 'LOAN.LOAN_INFO' | translate }}</small>
+  </article>
+
+  @defer (on interaction(loadSimulator)) {
+    <form class="card loan-form" [formGroup]="form">
+      <div class="form-group">
+        <label class="form-label">{{ 'LOAN.DESIRED_AMOUNT' | translate }}</label>
+        <input
+          type="text"
+          formControlName="amount"
+          [placeholder]="'R$ 0,00'"
+          mask="separator.2"
+          thousandSeparator="."
+          decimalMarker=","
+          prefix="R$ "
+        />
+        @if (form.get('amount')?.touched && form.get('amount')?.invalid) {
+          <small class="form-error">{{ 'TRANSFER.ERROR_INVALID_VALUE' | translate }}</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">{{ 'LOAN.INSTALLMENTS' | translate }}</label>
+        <select formControlName="installments">
+          <option [ngValue]="null" disabled>{{ 'LOAN.SELECT_INSTALLMENTS' | translate }}</option>
+          @for (option of installmentOptions; track option) {
+            <option [ngValue]="option">{{ option }}x</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">{{ 'LOAN.MONTHLY_RATE' | translate }}</label>
+        <input type="number" formControlName="monthlyRate" step="0.01" />
+      </div>
+
+      @if (calculation) {
+        <article class="result-card" @fadeIn>
+          <div class="result-item">
+            <span class="result-label">{{ 'LOAN.MONTHLY_INSTALLMENT' | translate }}</span>
+            <span class="result-value">{{ calculation.monthly | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</span>
+          </div>
+          <div class="result-divider"></div>
+          <div class="result-item">
+            <span class="result-label">{{ 'LOAN.TOTAL_TO_PAY' | translate }}</span>
+            <span class="result-value total">{{ calculation.total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</span>
+          </div>
+        </article>
+      }
+
+      <div class="actions">
+        <button class="btn-secondary" type="button" (click)="calculate()">
+          <mat-icon>calculate</mat-icon>
+          {{ 'LOAN.SIMULATE' | translate }}
+        </button>
+        <button class="btn-primary-loan" type="button" (click)="apply()" [disabled]="loading || form.invalid">
+          @if (loading) {
+            <span>{{ 'COMMON.SENDING' | translate }}</span>
+          } @else {
+            <mat-icon>check_circle</mat-icon>
+            <span>{{ 'LOAN.APPLY' | translate }}</span>
+          }
+        </button>
+      </div>
+    </form>
+  } @placeholder {
+    <div #loadSimulator class="capivara-placeholder-card simulator-placeholder" (click)="$event">
+      <mat-icon class="placeholder-icon">analytics</mat-icon>
+      <div class="capivara-placeholder-text">{{ 'LOAN.PLACEHOLDER_TEXT' | translate }}</div>
+    </div>
+  } @loading (minimum 1s) {
+    <div class="capivara-loading-block">
+      <div class="capivara-loading-text">{{ 'LOAN.LOADING_SIMULATOR' | translate }}</div>
+    </div>
+  }
+
+  <article class="info-card">
+    <h4>
+      <mat-icon>info_outline</mat-icon>
+      {{ 'LOAN.IMPORTANT_INFO' | translate }}
+    </h4>
+    <ul>
+      <li>{{ 'LOAN.INFO_1' | translate }}</li>
+      <li>{{ 'LOAN.INFO_2' | translate }}</li>
+      <li>{{ 'LOAN.INFO_3' | translate }}</li>
+      <li>{{ 'LOAN.INFO_4' | translate }}</li>
+    </ul>
+  </article>
+</section>

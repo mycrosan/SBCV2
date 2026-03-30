@@ -1,0 +1,109 @@
+<div class="pix-voz-container container mt-4">
+  <app-page-header 
+    title="Pix por Voz" 
+    subtitle="Seu assistente financeiro inteligente 🦫"
+    [showBack]="true"
+  ></app-page-header>
+
+  <mat-card class="capivara-assistant-card shadow-lg p-4 mt-3">
+    <!-- Paca Speech Bubble -->
+    <div class="paca-speech-bubble mb-4">
+      <p class="mb-0 text-center">{{ transacao()?.mensagem }}</p>
+    </div>
+
+    <!-- Feedback Visual de Escuta -->
+    @if (escutando()) {
+      <div class="listening-indicator text-center mb-4">
+        <div class="wave-container">
+          <div class="dot wave-1"></div>
+          <div class="dot wave-2"></div>
+          <div class="dot wave-3"></div>
+        </div>
+        <p class="listening-text mt-3">Estou ouvindo... 🎙️</p>
+      </div>
+    }
+
+    <!-- Resumo da Transação (Quando houver destinatário) -->
+    @if (transacao()?.destinatario && transacao()?.etapa !== Etapa.IDLE && transacao()?.etapa !== Etapa.SUCESSO) {
+      <div class="transaction-summary card bg-dark p-3 border-0 mb-4 animate-fade">
+        <h4 class="summary-title mb-3"><mat-icon>receipt</mat-icon> Resumo do Pix</h4>
+        <div class="d-flex justify-content-between mb-2">
+          <span class="label">Para:</span>
+          <span class="value">{{ transacao()?.destinatario?.nome }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span class="label">Chave:</span>
+          <span class="value">{{ transacao()?.destinatario?.chave }}</span>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span class="label">Valor:</span>
+          <span class="value valor-pix">{{ (transacao()?.valor || 0) | currency:'BRL' }}</span>
+        </div>
+      </div>
+    }
+
+    <!-- Tela de Processamento -->
+    @if (transacao()?.etapa === Etapa.PROCESSANDO) {
+      <div class="processing-overlay text-center mb-4">
+        <mat-spinner diameter="40" class="mx-auto mb-2"></mat-spinner>
+        <p>Transferindo fundos...</p>
+      </div>
+    }
+
+    <!-- Tela de Sucesso -->
+    @if (transacao()?.etapa === Etapa.SUCESSO) {
+      <div class="success-wrap text-center mb-4 animate-pop">
+        <mat-icon class="success-icon text-success">check_circle</mat-icon>
+        <h3 class="mt-2 text-white">Prontinho! Pix Enviado.</h3>
+        <button mat-flat-button color="accent" (click)="novoPix()" class="mt-2">Fazer outro Pix</button>
+      </div>
+    }
+
+    <!-- Tela de Erro -->
+    @if (transacao()?.etapa === Etapa.ERRO) {
+      <div class="error-wrap text-center mb-4 animate-pop">
+        <mat-icon class="success-icon text-danger">error</mat-icon>
+        <h3 class="mt-2 text-white">Ops! Algo deu errado.</h3>
+        <button mat-flat-button color="primary" (click)="novoPix()" class="mt-2">Tentar Novamente</button>
+      </div>
+    }
+
+    <!-- Botões de Ação Centralizados -->
+    <div class="actions text-center">
+      <button mat-fab 
+        color="primary" 
+        class="mic-btn mb-3"
+        [class.pulse-active]="escutando()"
+        (click)="toggleEscuta()"
+        aria-label="Ativar reconhecimento de voz">
+        <mat-icon>{{ escutando() ? 'mic' : 'mic_none' }}</mat-icon>
+      </button>
+      
+      <div class="secondary-actions">
+        @if (transacao()?.etapa !== Etapa.IDLE && transacao()?.etapa !== Etapa.SUCESSO) {
+          <button mat-button color="warn" (click)="cancelar()">
+            Cancelar Transação
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Histórico Simplificado -->
+    @if (historico().length > 0) {
+      <div class="history-section mt-5">
+        <h5 class="history-title mb-3">Últimas do Assistente 🐾</h5>
+        <div class="history-list">
+          @for (item of historico(); track $index) {
+            <div class="history-item d-flex align-items-center mb-2 p-2 rounded">
+              <mat-icon class="me-2 text-success">done_all</mat-icon>
+              <div>
+                <strong class="history-name">{{ item.destinatario?.nome }}</strong>
+                <span class="history-val ms-2">{{ item.valor | currency:'BRL' }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </mat-card>
+</div>

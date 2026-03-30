@@ -1,0 +1,72 @@
+<header class="header">
+  <div class="header-left">
+    <button mat-icon-button class="sidebar-toggle" (click)="toggleSidebar.emit()" aria-label="Toggle Navigation">
+      <mat-icon>menu</mat-icon>
+    </button>
+  </div>
+
+  <div class="header-right">
+    <div class="account-info">
+      <div class="account-details">
+        <span class="detail-item"><span class="label">{{ 'COMMON.AGENCY' | translate }}:</span> 0001</span>
+        <span class="detail-divider">|</span>
+        <span class="detail-item"><span class="label">{{ 'COMMON.ACCOUNT' | translate }}:</span> 12345-6</span>
+      </div>
+      <div class="account-type">{{ 'COMMON.DIGITAL_ACCOUNT' | translate }}</div>
+    </div>
+
+    <div class="user-info-badge">
+      <span class="user-greeting-name">{{ accountName }}</span>
+    </div>
+
+    <div class="d-flex align-items-center user-actions">
+      <button 
+        mat-icon-button
+        class="icon-btn"
+        (click)="mudarIdioma('pt-br')"
+        [title]="'HEADER.LANG_BR' | translate"
+        [attr.aria-label]="'HEADER.LANG_BR' | translate"
+      >
+      🇧🇷
+      </button>
+      <button 
+        mat-icon-button
+        class="icon-btn"
+        (click)="mudarIdioma('pt-pt')"
+        [title]="'HEADER.LANG_PT' | translate"
+        [attr.aria-label]="'HEADER.LANG_PT' | translate"
+      >
+      🇵🇹
+      </button>
+      <button 
+        mat-icon-button
+        class="icon-btn"
+        (click)="mudarIdioma('en')"
+        [title]="'HEADER.LANG_EN' | translate"
+        [attr.aria-label]="'HEADER.LANG_EN' | translate"
+      >
+      🇺🇸
+      </button>
+      <button 
+        mat-icon-button 
+        class="icon-btn" 
+        [title]="'HEADER.THEME' | translate" 
+        [attr.aria-label]="'HEADER.THEME' | translate" 
+        (click)="toggleTheme()"
+      >
+        <mat-icon>{{ isLight ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+      @if (authService.isAuthenticated()) {
+        <button 
+          mat-icon-button 
+          class="icon-btn" 
+          [title]="'HEADER.LOGOUT' | translate" 
+          [attr.aria-label]="'HEADER.LOGOUT' | translate" 
+          (click)="logout()"
+        >
+          <mat-icon fontIcon="logout"></mat-icon>
+        </button>
+      }
+    </div>
+  </div>
+</header>

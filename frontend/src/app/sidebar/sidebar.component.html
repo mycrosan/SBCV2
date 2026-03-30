@@ -1,0 +1,37 @@
+<aside class="sidebar">
+  <div class="brand">
+    <img src="/paca.jpg" alt="Logo Capivara Bank" class="sidebar-logo-img" />
+    <div class="logo-text">Capivara Bank</div>
+  </div>
+
+  <ul>
+    <li routerLink="/dashboard" routerLinkActive="active">
+      <mat-icon aria-hidden="false">dashboard</mat-icon>
+      <span class="menu-label">{{ 'SIDEBAR.DASHBOARD' | translate }}</span>
+    </li>
+    <li routerLink="/transferencia" routerLinkActive="active">
+      <mat-icon aria-hidden="false">credit_card</mat-icon>
+      <span class="menu-label">{{ 'SIDEBAR.TRANSFER' | translate }}</span>
+    </li>
+    <li routerLink="/emprestimo" routerLinkActive="active">
+      <mat-icon aria-hidden="false">payments</mat-icon>
+      <span class="menu-label">{{ 'SIDEBAR.LOAN' | translate }}</span>
+    </li>
+    <li routerLink="/pix-voz" routerLinkActive="active">
+      <mat-icon aria-hidden="false">record_voice_over</mat-icon>
+      <span class="menu-label">{{ 'SIDEBAR.PIX_VOZ' | translate }}</span>
+    </li>
+    <li routerLink="/transacoes" routerLinkActive="active">
+      <mat-icon aria-hidden="false">receipt_long</mat-icon>
+      <span class="menu-label">{{ 'SIDEBAR.TRANSACTIONS' | translate }}</span>
+    </li>
+    <li routerLink="/perfil" routerLinkActive="active">
+      <mat-icon aria-hidden="false">person</mat-icon>
+      <span class="menu-label">{{ 'SIDEBAR.PROFILE' | translate }}</span>
+    </li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <!-- Language switcher removed -->
+  </div>
+</aside>

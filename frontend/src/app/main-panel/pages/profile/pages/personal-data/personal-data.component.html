@@ -1,0 +1,81 @@
+<section class="personal-data-root">
+  <form class="card personal-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-section-title">
+      <mat-icon>badge</mat-icon>
+      {{ 'PROFILE.PERSONAL_INFO' | translate }}
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label" for="name">{{ 'PROFILE.FULL_NAME' | translate }}</label>
+        <input id="name" formControlName="name" [placeholder]="'PROFILE.NAME_PLACEHOLDER' | translate" />
+        @if (form.get('name')?.touched && form.get('name')?.errors?.['required']) {
+          <small class="form-error">{{ 'PROFILE.NAME_REQUIRED' | translate }}</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">{{ 'AUTH.EMAIL' | translate }}</label>
+        <input id="email" type="email" formControlName="email" placeholder="seu@email.com" />
+        @if (form.get('email')?.touched && form.get('email')?.errors?.['required']) {
+          <small class="form-error">{{ 'PROFILE.EMAIL_REQUIRED' | translate }}</small>
+        }
+        @if (form.get('email')?.touched && form.get('email')?.errors?.['email']) {
+          <small class="form-error">{{ 'PROFILE.EMAIL_INVALID' | translate }}</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="cpf">CPF</label>
+        <input
+          id="cpf"
+          formControlName="cpf"
+          placeholder="000.000.000-00"
+          mask="000.000.000-00"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="phone">{{ 'PROFILE.PHONE' | translate }}</label>
+        <input
+          id="phone"
+          formControlName="phone"
+          placeholder="(00) 00000-0000"
+          mask="(00) 00000-0000"
+        />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="form.invalid || saving">
+        @if (saving) {
+          <span>{{ 'COMMON.SAVING' | translate }}</span>
+        } @else {
+          <mat-icon>save</mat-icon>
+          <span>{{ 'PROFILE.SAVE_CHANGES' | translate }}</span>
+        }
+      </button>
+    </div>
+  </form>
+
+  <article class="card account-info">
+    <div class="form-section-title">
+      <mat-icon>account_balance</mat-icon>
+      {{ 'PROFILE.ACCOUNT_INFO' | translate }}
+    </div>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">{{ 'COMMON.AGENCY' | translate }}</span>
+        <span class="info-value">0001</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">{{ 'COMMON.ACCOUNT' | translate }}</span>
+        <span class="info-value">{{ accountNumber }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">{{ 'COMMON.TYPE' | translate }}</span>
+        <span class="info-value">{{ 'COMMON.DIGITAL_ACCOUNT' | translate }}</span>
+      </div>
+    </div>
+  </article>
+</section>

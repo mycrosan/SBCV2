@@ -1,0 +1,178 @@
+.pix-voz-container {
+  max-width: 600px;
+  animation: appleEntrance 0.8s var(--apple-ease) backwards;
+}
+
+.capivara-assistant-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  color: white;
+  overflow: visible;
+}
+
+.paca-avatar-wrap {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, var(--primary), var(--success));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -60px auto 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  border: 4px solid var(--bg);
+}
+
+.paca-emoji {
+  font-size: 50px;
+}
+
+.assistant-name {
+  color: var(--primary);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Balão de Fala Estilo Chat */
+.paca-speech-bubble {
+  position: relative;
+  background: var(--surface-2);
+  border-radius: 20px;
+  padding: 20px;
+  border-left: 5px solid var(--primary);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  color: var(--text-soft);
+  font-weight: 500;
+  font-size: 1.1rem;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 15px 15px 15px;
+    border-style: solid;
+    border-color: transparent transparent var(--surface-2) transparent;
+  }
+}
+
+/* Botão Microfone com Pulsação */
+.mic-btn {
+  width: 80px !important;
+  height: 80px !important;
+  transition: all 0.3s var(--apple-ease);
+  
+  mat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.pulse-active {
+  animation: pulse 1.5s infinite;
+  background-color: var(--danger) !important;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 71, 111, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(239, 71, 111, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 71, 111, 0); }
+}
+
+/* Ondas de Escuta */
+.wave-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: var(--primary);
+  border-radius: 50%;
+}
+
+.wave-1 { animation: wave 1s infinite 0.1s; }
+.wave-2 { animation: wave 1s infinite 0.2s; }
+.wave-3 { animation: wave 1s infinite 0.3s; }
+
+@keyframes wave {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.5); opacity: 1; height: 30px; border-radius: 5px; }
+}
+
+.listening-text {
+  color: var(--primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Resumo da Transação */
+.transaction-summary {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid var(--glass-border) !important;
+  
+  .summary-title {
+    color: var(--primary);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .label { color: var(--text-muted); font-size: 0.9rem; }
+  .value { color: white; font-weight: 600; }
+  .valor-pix { color: var(--primary); font-size: 1.4rem; font-weight: 800; }
+}
+
+/* Sucesso */
+.success-icon {
+  font-size: 80px;
+  width: 80px;
+  height: 80px;
+}
+
+.animate-pop {
+  animation: appleEntrance 0.5s var(--apple-ease);
+}
+
+/* Histórico */
+.history-title {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--divider);
+  padding-bottom: 8px;
+}
+
+.history-item {
+  background: rgba(255, 255, 255, 0.03);
+  transition: background 0.2s;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.history-name { color: var(--text-soft); }
+.history-val { color: var(--primary); font-weight: 600; }
+
+.secondary-actions {
+  min-height: 48px;
+}
+
+@media (max-width: 600px) {
+  .capivara-assistant-card {
+    border-radius: 0;
+    margin-top: 50px;
+  }
+}

@@ -1,0 +1,81 @@
+<section class="security-root">
+  <form class="card security-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-section-title">
+      <mat-icon>lock_outline</mat-icon>
+      {{ 'PROFILE.CHANGE_PASSWORD' | translate }}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="currentPassword">{{ 'PROFILE.CURRENT_PASSWORD' | translate }}</label>
+      <div class="input-wrapper">
+        <input
+          id="currentPassword"
+          [type]="showCurrent ? 'text' : 'password'"
+          formControlName="currentPassword"
+          [placeholder]="'PROFILE.CURRENT_PASSWORD_PLACEHOLDER' | translate"
+        />
+        <button type="button" class="eye-btn" (click)="showCurrent = !showCurrent" [attr.aria-label]="('COMMON.SHOW' | translate) + '/' + ('COMMON.HIDE' | translate)">
+          <mat-icon>{{ showCurrent ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+      @if (form.get('currentPassword')?.touched && form.get('currentPassword')?.errors?.['required']) {
+        <small class="form-error">{{ 'PROFILE.CURRENT_PASSWORD_REQUIRED' | translate }}</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="newPassword">{{ 'PROFILE.NEW_PASSWORD' | translate }}</label>
+      <div class="input-wrapper">
+        <input
+          id="newPassword"
+          [type]="showNew ? 'text' : 'password'"
+          formControlName="newPassword"
+          [placeholder]="'PROFILE.NEW_PASSWORD_PLACEHOLDER' | translate"
+        />
+        <button type="button" class="eye-btn" (click)="showNew = !showNew" [attr.aria-label]="('COMMON.SHOW' | translate) + '/' + ('COMMON.HIDE' | translate)">
+          <mat-icon>{{ showNew ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+      @if (form.get('newPassword')?.touched && form.get('newPassword')?.errors?.['required']) {
+        <small class="form-error">{{ 'PROFILE.NEW_PASSWORD_REQUIRED' | translate }}</small>
+      }
+      @if (form.get('newPassword')?.touched && form.get('newPassword')?.errors?.['minlength']) {
+        <small class="form-error">{{ 'PROFILE.PASSWORD_MINLENGTH' | translate }}</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="confirmPassword">{{ 'PROFILE.CONFIRM_PASSWORD' | translate }}</label>
+      <div class="input-wrapper">
+        <input
+          id="confirmPassword"
+          [type]="showConfirm ? 'text' : 'password'"
+          formControlName="confirmPassword"
+          [placeholder]="'PROFILE.CONFIRM_PASSWORD_PLACEHOLDER' | translate"
+        />
+        <button type="button" class="eye-btn" (click)="showConfirm = !showConfirm" [attr.aria-label]="('COMMON.SHOW' | translate) + '/' + ('COMMON.HIDE' | translate)">
+          <mat-icon>{{ showConfirm ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+      @if (form.errors?.['passwordMismatch'] && form.get('confirmPassword')?.dirty) {
+        <small class="form-error">{{ 'PROFILE.PASSWORD_MISMATCH' | translate }}</small>
+      }
+    </div>
+
+    <div class="password-tips">
+      <mat-icon>tips_and_updates</mat-icon>
+      <span>{{ 'PROFILE.PASSWORD_TIPS' | translate }}</span>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="form.invalid || saving">
+        @if (saving) {
+          <span>{{ 'COMMON.SAVING' | translate }}</span>
+        } @else {
+          <mat-icon>lock_reset</mat-icon>
+          <span>{{ 'PROFILE.UPDATE_PASSWORD' | translate }}</span>
+        }
+      </button>
+    </div>
+  </form>
+</section>

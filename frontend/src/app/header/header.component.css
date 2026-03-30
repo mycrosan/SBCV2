@@ -1,0 +1,128 @@
+.header {
+    height: 72px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.3s var(--apple-ease);
+    z-index: 100;
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+}
+
+.header-right {
+    gap: 24px;
+}
+
+.sidebar-toggle {
+    color: var(--text-soft);
+    margin-right: 8px;
+}
+
+.sidebar-toggle:hover {
+    color: var(--on-surface);
+    background: var(--icon-hover-bg);
+}
+
+.account-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.2;
+    font-family: 'Inter', sans-serif;
+}
+
+.account-details {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.detail-item .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-divider {
+    color: var(--glass-border);
+    font-weight: 300;
+}
+
+.account-type {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    font-weight: 400;
+}
+
+@media (max-width: 1023px) {
+    .header {
+        padding-left: 80px;
+    }
+}
+
+.user-actions {
+    gap: 6px;
+}
+
+.icon-btn {
+    color: var(--text-soft);
+}
+
+.icon-btn:hover {
+    color: var(--on-surface);
+    background: var(--icon-hover-bg);
+}
+
+@media (max-width: 768px) {
+    .account-info {
+        display: none;
+    }
+}
+
+.user-info-badge {
+    background: var(--surface-2);
+    padding: 6px 16px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.user-info-badge:hover {
+    background: var(--surface);
+    border-color: var(--primary);
+}
+
+.user-greeting-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--on-surface);
+    letter-spacing: 0.3px;
+}
+
+@media (max-width: 600px) {
+    .user-info-badge {
+        display: none;
+    }
+}

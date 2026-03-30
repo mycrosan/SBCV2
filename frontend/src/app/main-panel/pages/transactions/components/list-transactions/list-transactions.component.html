@@ -1,0 +1,101 @@
+<section class="transactions-root">
+  <app-page-header
+    [title]="'TRANSACTIONS.TITLE' | translate"
+    [subtitle]="'TRANSACTIONS.SUBTITLE' | translate"
+  >
+    <button class="action-btn" (click)="openCreateTransactionDialog()">
+      {{ 'TRANSACTIONS.NEW_TRANSACTION' | translate }}
+    </button>
+  </app-page-header>
+
+  <div class="summary-grid">
+    <article class="card summary-card">
+      <div class="muted">{{ 'DASHBOARD.SALDO_DISPONIVEL' | translate }}</div>
+      <div
+        class="summary-value"
+        [class.text-success]="totalIncome() >= 0"
+        [class.text-danger]="totalIncome() < 0">
+        {{ totalIncome() | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+      </div>
+    </article>
+
+    <article class="card summary-card">
+      <div class="muted">{{ 'TRANSACTIONS.TOTAL_EXPENSE' | translate }}</div>
+      <div class="summary-value text-danger">
+        -{{ totalExpense() | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+      </div>
+    </article>
+  </div>
+
+  <section class="card filter-card">
+    <input
+      type="text"
+      [placeholder]="'TRANSACTIONS.SEARCH_PLACEHOLDER' | translate"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="updateSearch($event)"
+    />
+    <button class="ghost-btn" type="button">{{ 'TRANSACTIONS.FILTERS' | translate }}</button>
+  </section>
+
+  <section class="card table-card">
+    <table
+      matSort
+      [matSortActive]="sortState().active"
+      [matSortDirection]="sortState().direction"
+      matSortDisableClear
+      (matSortChange)="onSortChange($event)">
+      <thead>
+        <tr>
+          <th mat-sort-header="date" sortActionDescription="Ordenar por data">{{ 'TRANSACTIONS.DATE' | translate }}</th>
+          <th class="col-description" mat-sort-header="description" sortActionDescription="Ordenar por descrição">{{ 'TRANSACTIONS.DESCRIPTION' | translate }}</th>
+          <th mat-sort-header="type" sortActionDescription="Ordenar por categoria">{{ 'TRANSACTIONS.CATEGORY' | translate }}</th>
+          <th mat-sort-header="amount" sortActionDescription="Ordenar por valor" style="text-align: right">{{ 'TRANSACTIONS.VALUE' | translate }}</th>
+          <th style="text-align: right">{{ 'TRANSACTIONS.ACTIONS' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of sortedFilteredTransactions(); track item.id) {
+          <tr>
+            <td>{{ item.date | date: "dd/MM/yyyy" }}</td>
+            <td class="col-description">{{ item.description }}</td>
+            <td>
+              <span class="badge" [class.income]="item.amount > 0" [class.expense]="item.amount < 0">
+                {{ (item.amount > 0 ? 'TRANSACTIONS.INCOME_LABEL' : 'TRANSACTIONS.EXPENSE_LABEL') | translate }}
+              </span>
+            </td>
+            <td
+              style="text-align: right"
+              [class.text-success]="item.amount > 0"
+              [class.text-danger]="item.amount < 0"
+            >
+              {{ item.amount > 0 ? "+" : "-" }}{{ (item.amount > 0 ? item.amount : -item.amount) | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+            </td>
+            <td class="actions-col">
+              <button class="table-btn icon-btn edit" type="button" aria-label="Editar transação" title="Editar" (click)="onEdit(item.id)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button class="table-btn icon-btn remove" type="button" aria-label="Excluir transação" title="Excluir" (click)="onDelete(item.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">
+              <div class="empty-state">
+                <mat-icon class="empty-icon">{{ searchTerm() ? 'search_off' : 'receipt_long' }}</mat-icon>
+                <p class="empty-title">
+                  {{ (searchTerm() ? 'TRANSACTIONS.EMPTY_SEARCH' : 'TRANSACTIONS.EMPTY_NONE') | translate }}
+                </p>
+                <p class="empty-subtitle">
+                  {{ (searchTerm() ? 'TRANSACTIONS.EMPTY_SEARCH_SUB' : 'TRANSACTIONS.EMPTY_NONE_SUB') | translate }}
+                </p>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+
+    </table>
+  </section>
+</section>

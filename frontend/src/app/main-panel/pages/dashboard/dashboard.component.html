@@ -1,0 +1,155 @@
+<div class="dashboard-root">
+  <!-- Saudação e Saldo -->
+  <header class="dashboard-hero">
+    <div class="welcome-row">
+      <img src="/paca.jpg" alt="Capivara" class="welcome-avatar" />
+      <div>
+        <h2>{{ 'DASHBOARD.GREETING_NAME' | translate: { name: (userData()?.name || accountData()?.name || 'Cliente') } }}</h2>
+        <p class="welcome-sub">{{ 'DASHBOARD.GREETING_SUB' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="balance-card" (click)="toogleBalance()">
+      <div class="balance-label">{{ 'DASHBOARD.SALDO_DISPONIVEL' | translate }}</div>
+      <div class="balance-value">
+        @if (isBalanceVisible()) {
+          R$ {{ accountData()?.balance | number:'1.2-2' }}
+        } @else {
+          R$ ••••••
+        }
+      </div>
+      <div class="balance-toggle">
+        <mat-icon>{{ isBalanceVisible() ? 'visibility' : 'visibility_off' }}</mat-icon>
+        {{ (isBalanceVisible() ? 'COMMON.HIDE' : 'COMMON.SHOW') | translate }}
+      </div>
+    </div>
+  </header>
+
+  <!-- Grid de Atalhos Touch -->
+  <section class="touch-grid">
+    <button class="touch-btn touch-pix" (click)="showUnderConstruction()">
+      <div class="touch-icon-wrap pix">
+        <mat-icon>pix</mat-icon>
+      </div>
+      <span class="touch-label">Pix</span>
+    </button>
+
+    <button class="touch-btn touch-transfer" routerLink="/transferencia">
+      <div class="touch-icon-wrap transfer">
+        <mat-icon>swap_horiz</mat-icon>
+      </div>
+      <span class="touch-label">{{ 'SIDEBAR.TRANSFER' | translate }}</span>
+    </button>
+
+    <button class="touch-btn touch-extrato" routerLink="/transacoes">
+      <div class="touch-icon-wrap extrato">
+        <mat-icon>receipt_long</mat-icon>
+      </div>
+      <span class="touch-label">{{ 'SIDEBAR.TRANSACTIONS' | translate }}</span>
+    </button>
+
+    <button class="touch-btn touch-emprestimo" routerLink="/emprestimo">
+      <div class="touch-icon-wrap emprestimo">
+        <mat-icon>payments</mat-icon>
+      </div>
+      <span class="touch-label">{{ 'SIDEBAR.LOAN' | translate }}</span>
+    </button>
+
+    <button class="touch-btn touch-cartao" (click)="scrollToInvoice()">
+      <div class="touch-icon-wrap cartao">
+        <mat-icon>credit_card</mat-icon>
+      </div>
+      <span class="touch-label">{{ 'DASHBOARD.CARD' | translate }}</span>
+    </button>
+
+    <button class="touch-btn touch-pagamento" (click)="showUnderConstruction()">
+      <div class="touch-icon-wrap pagamento">
+        <mat-icon>qr_code_scanner</mat-icon>
+      </div>
+      <span class="touch-label">{{ 'DASHBOARD.PAY' | translate }}</span>
+    </button>
+
+    <button class="touch-btn touch-deposito" (click)="showUnderConstruction()">
+      <div class="touch-icon-wrap deposito">
+        <mat-icon>savings</mat-icon>
+      </div>
+      <span class="touch-label">{{ 'DASHBOARD.DEPOSIT' | translate }}</span>
+    </button>
+
+    <button class="touch-btn touch-pix-voz" routerLink="/pix-voz">
+      <div class="touch-icon-wrap pix-voz">
+        <mat-icon>record_voice_over</mat-icon>
+      </div>
+      <span class="touch-label">{{ 'SIDEBAR.PIX_VOZ' | translate }}</span>
+    </button>
+
+    <button class="touch-btn touch-perfil" routerLink="/perfil">
+      <div class="touch-icon-wrap perfil">
+        <mat-icon>person</mat-icon>
+      </div>
+      <span class="touch-label">{{ 'SIDEBAR.PROFILE' | translate }}</span>
+    </button>
+  </section>
+
+  <!-- Resumo Financeiro -->
+  <section class="finance-summary">
+    <div class="summary-item income">
+      <mat-icon>trending_up</mat-icon>
+      <div>
+        <div class="summary-label">{{ 'DASHBOARD.INCOME' | translate }}</div>
+        <div class="summary-value text-success">R$ {{ totalIncome() | number:'1.2-2' }}</div>
+      </div>
+    </div>
+    <div class="summary-item expense">
+      <mat-icon>trending_down</mat-icon>
+      <div>
+        <div class="summary-label">{{ 'DASHBOARD.EXPENSE' | translate }}</div>
+        <div class="summary-value text-danger">-R$ {{ totalExpense() | number:'1.2-2' }}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Últimas Transações -->
+  <section class="content card recent-section">
+    <div class="content-header">
+      <h3>{{ 'DASHBOARD.ULTIMAS_TRANSACOES' | translate }}</h3>
+      <button class="see-all-btn" routerLink="/transacoes">{{ 'DASHBOARD.SEE_ALL' | translate }}</button>
+    </div>
+
+    <div class="transactions-list">
+      @for (item of sortedFilteredTransactions().slice(0, 5); track $index) {
+        <div class="transaction-row">
+          <div class="tx-icon-wrap" [class.tx-income]="item.amount > 0" [class.tx-expense]="item.amount < 0">
+            <mat-icon>{{ item.amount > 0 ? 'arrow_downward' : 'arrow_upward' }}</mat-icon>
+          </div>
+          <div class="tx-info">
+            <div class="tx-desc">{{ item.description }}</div>
+            <div class="tx-date">{{ item?.date | date: 'dd/MM/yyyy' }}</div>
+          </div>
+          <div class="tx-amount" [class.text-success]="item.amount > 0" [class.text-danger]="item.amount < 0">
+            {{ item.amount > 0 ? '+' : '' }}R$ {{ item.amount | number:'1.2-2' }}
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Fatura do Cartão com Deferrable View -->
+  <div #invoiceSection>
+    @defer (on viewport) {
+      <app-credit-card-invoice></app-credit-card-invoice>
+    }
+    @placeholder {
+      <div #loadButton class="capivara-placeholder-card" (click)="$event">
+        <img src="/paca2.png" alt="Capivara" class="capivara-placeholder-img" />
+        <div class="capivara-placeholder-text">{{ 'DASHBOARD.INVOICE_PLACEHOLDER' | translate }}</div>
+      </div>
+    }
+    @loading (minimum 2s) {
+      <div class="capivara-loading-block">
+        <img src="/paca3.png" alt="Carregando..." class="capivara-loading-img" />
+        <div class="capivara-loading-text">{{ 'DASHBOARD.INVOICE_LOADING' | translate }}</div>
+      </div>
+    }
+  </div>
+</div>

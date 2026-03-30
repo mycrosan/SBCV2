@@ -1,0 +1,61 @@
+<section class="transfer-root">
+  <app-page-header
+    [title]="'TRANSFER.TITLE' | translate"
+    [subtitle]="'TRANSFER.SUBTITLE' | translate"
+  ></app-page-header>
+
+  <article class="balance-card">
+    <div class="balance-label">{{ 'DASHBOARD.SALDO_DISPONIVEL' | translate }}</div>
+    <div class="balance-value">
+      {{ (account$ | async)?.balance || 0 | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+    </div>
+  </article>
+
+  <form class="card transfer-form" (ngSubmit)="submit()" [formGroup]="form">
+    <div class="form-group">
+      <label class="form-label">{{ 'TRANSFER.DESTINATION_ACCOUNT' | translate }}</label>
+      <select formControlName="destinationAccount">
+        <option value="" disabled>{{ 'TRANSFER.SELECT_ACCOUNT' | translate }}</option>
+        @for (account of destinationAccounts; track account) {
+          <option [value]="account">{{ account }}</option>
+        }
+      </select>
+      @if (form.get('destinationAccount')?.touched && form.get('destinationAccount')?.invalid) {
+        <small class="form-error">{{ 'TRANSFER.ERROR_SELECT_ACCOUNT' | translate }}</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">{{ 'TRANSFER.AMOUNT' | translate }}</label>
+      <input
+        type="text"
+        formControlName="amount"
+        [placeholder]="'R$ 0,00'"
+        mask="separator.2"
+        thousandSeparator="."
+        decimalMarker=","
+        prefix="R$ "
+        [allowNegativeNumbers]="false"
+      />
+      @if (form.get('amount')?.touched && form.get('amount')?.errors?.['required']) {
+        <small class="form-error">{{ 'TRANSFER.ERROR_AMOUNT_REQUIRED' | translate }}</small>
+      }
+      @if (form.get('amount')?.touched && form.get('amount')?.errors?.['min']) {
+        <small class="form-error">{{ 'TRANSFER.ERROR_AMOUNT_MIN' | translate }}</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">{{ 'TRANSFER.DESCRIPTION' | translate }} <span class="optional">({{ 'COMMON.OPTIONAL' | translate }})</span></label>
+      <input formControlName="description" [placeholder]="'TRANSFER.DESCRIPTION_PLACEHOLDER' | translate" />
+    </div>
+
+    <button class="submit-btn btn-primary" type="submit" [disabled]="isTransfering() || form.invalid">
+      @if (isTransfering()) {
+        <span>{{ 'TRANSFER.TRANSFERRING' | translate }}</span>
+      } @else {
+        <span>{{ 'TRANSFER.TRANSFER_BTN' | translate }}</span>
+      }
+    </button>
+  </form>
+</section>

@@ -1,0 +1,4 @@
+@if (loadingService.isLoading()) {
+  <app-loading [message]="loadingService.loadingMessage()"></app-loading>
+}
+<router-outlet></router-outlet>

@@ -1,0 +1,19 @@
+<div class="profile-root">
+  <app-page-header
+    [title]="'PROFILE.TITLE' | translate"
+    [subtitle]="'PROFILE.SUBTITLE' | translate"
+  ></app-page-header>
+
+  <nav class="profile-tabs">
+    <a class="tab-link" routerLink="dados" routerLinkActive="active">
+      <mat-icon>person_outline</mat-icon>
+      <span>{{ 'PROFILE.PERSONAL_DATA' | translate }}</span>
+    </a>
+    <a class="tab-link" routerLink="seguranca" routerLinkActive="active">
+      <mat-icon>lock_outline</mat-icon>
+      <span>{{ 'PROFILE.SECURITY' | translate }}</span>
+    </a>
+  </nav>
+
+  <router-outlet></router-outlet>
+</div>
