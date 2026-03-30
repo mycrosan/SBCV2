@@ -17,10 +17,22 @@ export class LoginComponent {
   email = '';
   password = '';
   errorMessage = '';
+  isAnimalMode = false;
 
   private authService = inject(AuthService);
   private loadingService = inject(LoadingService);
   public translate = inject(TranslateService);
+
+  toggleAnimalMode() {
+    this.isAnimalMode = !this.isAnimalMode;
+    this.errorMessage = '';
+  }
+
+  animalLogin() {
+    this.email = 'user@pakabank.com';
+    this.password = '1234';
+    this.onSubmit();
+  }
 
   onSubmit() {
     if (!this.email || !this.password) {
